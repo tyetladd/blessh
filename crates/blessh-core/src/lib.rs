@@ -8,6 +8,7 @@ pub mod logging;
 pub mod name;
 pub mod protocol;
 pub mod relay;
+pub mod resume;
 pub mod session;
 
 /// The version every command prints, with the commit it was built from:
