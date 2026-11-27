@@ -222,7 +222,9 @@ jobs:
     permissions:
       contents: write
     env:
-      TAP: lomalkin/homebrew-tap
+      # The tap of the repository's owner: lomalkin/homebrew-tap upstream,
+      # <owner>/homebrew-tap in a fork.
+      TAP: ${{ github.repository_owner }}/homebrew-tap
       HAS_TAP_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
