@@ -37,7 +37,8 @@ rm "$W/blessh-$VER/debian/control.in"
 cat > "$W/blessh-$VER/debian/changelog" <<CL
 blessh ($DEBVER) $SERIES; urgency=medium
 
-  * blessh $VER for the PPA: resumable sessions on L2CAP channels (--resume).
+  * blessh $VER for the PPA: resumable sessions on L2CAP channels (--resume)
+    and the adapter watchdog (blessh-adapter-watch.service).
 
  -- $DEBFULLNAME <$DEBEMAIL>  $(LC_ALL=C date -R)
 CL

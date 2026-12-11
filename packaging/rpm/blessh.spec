@@ -3,7 +3,8 @@
 # package bluer. An official Fedora package would unbundle them instead.
 
 Name:           blessh
-Version:        0.3.1
+# .copr/Makefile sets Version from Cargo.toml before building the source RPM.
+Version:        0.3.2
 Release:        1%{?dist}
 Summary:        SSH over Bluetooth Low Energy: client and server
 
@@ -60,7 +61,8 @@ install -Dpm 0755 target/release/blessh %{buildroot}%{_bindir}/blessh
 install -Dpm 0755 packaging/linux/eatt-off %{buildroot}%{_prefix}/lib/blessh/eatt-off
 install -Dpm 0644 packaging/linux/sshd_config %{buildroot}%{_sysconfdir}/blessh/sshd_config
 install -Dpm 0644 packaging/linux/default %{buildroot}%{_sysconfdir}/default/blessh
-for u in blessh-server.service blessh-session.socket blessh-session@.service; do
+for u in blessh-server.service blessh-session.socket blessh-session@.service \
+         blessh-adapter-watch.service; do
     install -Dpm 0644 packaging/linux/systemd/$u %{buildroot}%{_unitdir}/$u
 done
 # Fedora's BlueZ has no "bluetooth" group (Debian's creates it), and
@@ -75,10 +77,10 @@ systemd-sysusers %{_sysusersdir}/blessh.conf >/dev/null 2>&1 || :
 %systemd_post blessh-server.service blessh-session.socket
 
 %preun
-%systemd_preun blessh-server.service blessh-session.socket
+%systemd_preun blessh-server.service blessh-session.socket blessh-adapter-watch.service
 
 %postun
-%systemd_postun_with_restart blessh-server.service blessh-session.socket
+%systemd_postun_with_restart blessh-server.service blessh-session.socket blessh-adapter-watch.service
 if [ "$1" -eq 0 ] && [ -e /run/blessh-ecred-off ]; then
     echo Y > /sys/module/bluetooth/parameters/enable_ecred 2>/dev/null || :
     rm -f /run/blessh-ecred-off
@@ -96,9 +98,13 @@ fi
 %{_unitdir}/blessh-server.service
 %{_unitdir}/blessh-session.socket
 %{_unitdir}/blessh-session@.service
+%{_unitdir}/blessh-adapter-watch.service
 %{_sysusersdir}/blessh.conf
 %{_datadir}/dbus-1/system.d/blessh.conf
 
 %changelog
+* Fri Dec 11 2026 blessh packagers - 0.3.2-1
+- blessh 0.3.2; the adapter watchdog (blessh-adapter-watch.service)
+
 * Thu Nov 26 2026 blessh packagers - 0.3.1-1
 - First COPR build: resumable sessions on L2CAP channels (--resume)

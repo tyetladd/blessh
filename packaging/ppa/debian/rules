@@ -28,7 +28,7 @@ override_dh_auto_install:
 	install -Dpm 0755 packaging/linux/eatt-off $(D)/usr/lib/blessh/eatt-off
 	install -Dpm 0644 packaging/linux/sshd_config $(D)/etc/blessh/sshd_config
 	install -Dpm 0644 packaging/linux/default $(D)/etc/default/blessh
-	install -Dpm 0644 -t $(D)/usr/lib/systemd/system packaging/linux/systemd/blessh-server.service packaging/linux/systemd/blessh-session.socket packaging/linux/systemd/blessh-session@.service
+	install -Dpm 0644 -t $(D)/usr/lib/systemd/system packaging/linux/systemd/blessh-server.service packaging/linux/systemd/blessh-session.socket packaging/linux/systemd/blessh-session@.service packaging/linux/systemd/blessh-adapter-watch.service
 	install -Dpm 0644 packaging/linux/sysusers.conf $(D)/usr/lib/sysusers.d/blessh.conf
 	install -Dpm 0644 packaging/linux/dbus.conf $(D)/usr/share/dbus-1/system.d/blessh.conf
 	install -Dpm 0644 -t $(D)/usr/share/doc/blessh README.md docs/protocol.md

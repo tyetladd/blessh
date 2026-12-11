@@ -207,7 +207,8 @@ packaging/ppa/upload.sh <launchpad-user>/blessh noble resolute
 ```
 
 `upload.sh` runs interactively (it asks for the key's passphrase) and
-uses `~/.gnupg` from the host. The version is `0.3.1-0ppa<rev>~<series>1`;
+uses `~/.gnupg` from the host. The version is
+`<version>-0ppa<rev>~<series>1`, with `<version>` from `Cargo.toml`;
 a second upload of the same upstream version needs a higher revision:
 `build-source.sh noble 2`. Launchpad then builds the binaries, which takes
 about 20 to 40 minutes per architecture; it emails the result.
