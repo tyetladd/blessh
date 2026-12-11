@@ -140,7 +140,7 @@ fn read_info(central: &Central, found: &Found) -> io::Result<String> {
 /// while the link is up: selected by identifier or by the name in its INFO.
 fn connected_server(central: &Central, target: Option<&str>) -> Option<(Found, String)> {
     for f in central.connected() {
-        let by_id = target.map_or(true, |t| f.id.eq_ignore_ascii_case(t));
+        let by_id = target.is_none_or(|t| f.id.eq_ignore_ascii_case(t));
         match read_info(central, &f) {
             Ok(info)
                 if by_id
